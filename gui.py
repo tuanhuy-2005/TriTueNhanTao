@@ -5,9 +5,11 @@ from PIL import ImageTk, Image
 import numpy as np
 from keras.models import load_model
 import cv2
+import os
+
 
 # Load mô hình đã huấn luyện
-model = load_model(r"D:\HocTapCuaMoc\TriTueNhanTao\Hệ thống nhận diện biển báo giao thông\Hệ thống nhận diện biển báo giao thông\my_model.h5")
+model = load_model(r"D:\triTueNhanTao\TriTueNhanTao\my_model.h5")
 
 # Dictionary ánh xạ lớp với tên biển báo
 classes = {
@@ -230,7 +232,7 @@ description_label.pack(side=BOTTOM, pady=5)
 label.pack(side=BOTTOM, pady=5)
 sign_image.pack(side=BOTTOM, expand=True)
 
-heading = Label(top, text="Môn học: Chuyên đề hệ thống giao thông thông minh", pady=10, font=('arial', 20, 'bold'))
+heading = Label(top, text="Môn học: Trí tuệ nhân tạo", pady=10, font=('arial', 20, 'bold'))
 heading.configure(background='#ffffff', foreground="#191A1C")
 heading.pack()
 
@@ -245,6 +247,30 @@ heading2.pack()
 heading3 = Label(top, text="------------", pady=5, font=('arial', 13, 'bold'))
 heading3.configure(background='#ffffff', foreground='#191A1C')
 heading3.pack()
+
+
+# Frame chứa 2 khung hiển thị
+display_frame = Frame(top, bg='white')
+display_frame.pack(pady=20, expand=True)
+
+# Khung 1: hiển thị ảnh
+image_frame = Frame(display_frame, width=350, height=400, bg='white', relief='solid', bd=1)
+image_frame.pack(side=LEFT, padx=20)
+image_frame.pack_propagate(False)  # Giữ kích thước cố định
+
+sign_image = Label(image_frame, bg='white')
+sign_image.pack(expand=True)
+
+# Khung 2: hiển thị mô tả
+text_frame = Frame(display_frame, width=350, height=400, bg='white', relief='solid', bd=1)
+text_frame.pack(side=LEFT, padx=20)
+text_frame.pack_propagate(False)
+
+label = Label(text_frame, background='#ffffff', font=('arial', 15, 'bold'), fg='#011638', wraplength=320, justify="left")
+label.pack(pady=10)
+
+description_label = Label(text_frame, background='#ffffff', font=('arial', 12), fg='green', wraplength=320, justify="left")
+description_label.pack(pady=10)
 
 
 # Bắt đầu vòng lặp giao diện
